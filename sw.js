@@ -1,7 +1,7 @@
 // 오프라인에서도 열리도록 화면 파일과 아이콘 그림을 저장해 둔다.
 // 화면 파일이나 그림을 고치면 VERSION 숫자를 올려 주세요.
 // 그림을 바꿔도 VERSION 을 올리면 폰에 저장된 예전 그림이 지워지고 새 그림을 받는다.
-const VERSION = "v6";
+const VERSION = "v7";
 const SHELL_CACHE = `coco-playground-shell-${VERSION}`;
 const IMAGE_CACHE = `coco-playground-images-${VERSION}`;
 const SHELL_FILES = [
@@ -10,8 +10,15 @@ const SHELL_FILES = [
   "manifest.webmanifest", "icons/coco.png", "icons/app-192.png", "images/bg-playground.webp",
 ];
 
+// 깃허브 페이지는 파일을 브라우저에 10분 동안 저장해 두라고 알려 준다.
+// 그대로 두면 새로 배포해도 예전 파일을 받으므로, 놀이터 파일은 항상 서버에 새로 확인한다.
+const fresh = (request) => (request.mode === "navigate"
+  ? new Request(request.url, { cache: "no-cache" })
+  : new Request(request, { cache: "no-cache" }));
+
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(SHELL_CACHE).then((cache) => cache.addAll(SHELL_FILES)).then(() => self.skipWaiting()));
+  const requests = SHELL_FILES.map((file) => new Request(file, { cache: "reload" }));
+  event.waitUntil(caches.open(SHELL_CACHE).then((cache) => cache.addAll(requests)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (event) => {
@@ -32,7 +39,8 @@ async function cacheFirst(request) {
   const cache = await caches.open(IMAGE_CACHE);
   const hit = await cache.match(request);
   if (hit) return hit;
-  const response = await fetch(request);
+  const sameOrigin = isSameOrigin(new URL(request.url));
+  const response = await fetch(sameOrigin ? fresh(request) : request);
   if (response.ok || response.type === "opaque") cache.put(request, response.clone());
   return response;
 }
@@ -41,7 +49,7 @@ async function cacheFirst(request) {
 async function networkFirst(request) {
   const cache = await caches.open(SHELL_CACHE);
   try {
-    const response = await fetch(request);
+    const response = await fetch(fresh(request));
     if (response.ok) cache.put(request, response.clone());
     return response;
   } catch (error) {
