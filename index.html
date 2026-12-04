@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>코코의 놀이터</title>
+  <meta name="description" content="코코와 친구들의 유아 놀이 앱을 한곳에 모았어요. 수학·한글·영어 놀이를 눌러서 바로 시작해요.">
+  <meta name="theme-color" content="#8fd3ff">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/app-192.png">
+  <link rel="apple-touch-icon" href="icons/app-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="코코의 놀이터">
+  <meta property="og:title" content="코코의 놀이터">
+  <meta property="og:description" content="수학·한글·영어 놀이 앱을 한곳에서!">
+  <meta property="og:image" content="icons/app-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+
+  <div id="inapp-bar" class="notice" hidden>
+    <span>소리가 잘 나오도록 기본 브라우저에서 열어 주세요.</span>
+    <button id="inapp-open" type="button" class="notice__btn">브라우저로 열기</button>
+  </div>
+
+  <header class="hero">
+    <img class="hero__coco" src="icons/coco.png" alt="" width="132" height="132">
+    <h1 class="hero__title">코코의 놀이터</h1>
+    <p class="hero__sub">놀고 싶은 놀이를 콕! 눌러 보세요</p>
+  </header>
+
+  <div id="install-bar" class="install" hidden>
+    <img src="icons/app-192.png" alt="" width="44" height="44">
+    <span class="install__text"><b>홈 화면에 추가</b>하면 앱처럼 바로 열 수 있어요</span>
+    <button id="install-open" type="button" class="install__btn">추가하기</button>
+    <button id="install-close" type="button" class="install__close" aria-label="안내 닫기">✕</button>
+  </div>
+
+  <main class="board">
+    <nav id="tabs" class="tabs" aria-label="분야 고르기"></nav>
+    <ul id="grid" class="grid"></ul>
+    <p id="empty" class="empty" hidden>☆를 눌러 좋아하는 놀이를 모아 보세요!</p>
+  </main>
+
+  <footer class="footer">
+    <a class="footer__insta" href="https://www.instagram.com/alicemom80/" target="_blank" rel="noopener">instagram @alicemom80</a>
+    <p id="copyright" class="footer__copy"></p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <dialog id="ios-guide" class="guide">
+    <h2>홈 화면에 추가하는 방법</h2>
+    <ol>
+      <li>사파리 아래쪽의 <b>공유 버튼</b>(네모에 위 화살표)을 눌러요.</li>
+      <li><b>홈 화면에 추가</b>를 눌러요.</li>
+      <li>오른쪽 위 <b>추가</b>를 누르면 끝!</li>
+    </ol>
+    <button id="ios-guide-close" type="button" class="guide__btn">알겠어요</button>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="apps-default.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
