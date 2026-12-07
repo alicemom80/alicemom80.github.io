@@ -1,7 +1,7 @@
 {
-  "name": "코코의 놀이터",
-  "short_name": "코코의 놀이터",
-  "description": "코코와 친구들의 유아 놀이 앱 모음",
+  "name": "코끼리의 놀이터",
+  "short_name": "코끼리의 놀이터",
+  "description": "코끼리와 친구들의 유아 놀이 앱 모음",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",

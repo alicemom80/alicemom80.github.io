@@ -1,4 +1,4 @@
-// 코코의 놀이터: 앱 카드 그리기, 분야 고르기, 즐겨찾기, NEW 배지
+// 코끼리의 놀이터: 앱 카드 그리기, 분야 고르기, 즐겨찾기, NEW 배지
 import { loadApps } from "./sheet.js";
 import { createIcon } from "./icons.js";
 import { loadFavorites, toggleFavorite } from "./favorites.js";

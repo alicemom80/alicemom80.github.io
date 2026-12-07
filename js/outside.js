@@ -1,5 +1,5 @@
 // 카카오톡·인스타 같은 앱 안 브라우저면 폰·태블릿의 기본 브라우저로 연다.
-// 본보기: 앱/수학/코코-숫자놀이터/src/openOutside.js (주소를 받아서 열도록 바꿈)
+// 본보기: 앱/수학/코끼리-숫자놀이터/src/openOutside.js (주소를 받아서 열도록 바꿈)
 const INAPP_UA = /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|FB_IAB|Line\/|DaumApps|everytimeApp/i;
 const KAKAO_UA = /KAKAOTALK/i;
 const OPEN_WAIT_MS = 1500;
