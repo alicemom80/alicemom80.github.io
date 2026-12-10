@@ -1,7 +1,7 @@
 // 오프라인에서도 열리도록 화면 파일과 아이콘 그림을 저장해 둔다.
 // 화면 파일이나 그림을 고치면 VERSION 숫자를 올려 주세요.
 // 그림을 바꿔도 VERSION 을 올리면 폰에 저장된 예전 그림이 지워지고 새 그림을 받는다.
-const VERSION = "v11";
+const VERSION = "v12";
 const SHELL_CACHE = `coco-playground-shell-${VERSION}`;
 const IMAGE_CACHE = `coco-playground-images-${VERSION}`;
 const SHELL_FILES = [

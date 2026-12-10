@@ -3,8 +3,11 @@
 // - 아이폰 사파리: 설치 창이 없어서 "공유 → 홈 화면에 추가" 방법을 보여 준다
 const DISMISS_KEY = "coco-playground-install-dismissed-v1";
 
+// 홈 화면 앱으로 열렸으면 안내를 숨긴다. 놀이터는 전체 화면(fullscreen) 방식이라 둘 다 본다.
+// (전체 화면이어야 놀이터에서 연 다른 앱도 아래쪽 기본 버튼 줄 없이 열린다)
 const isStandalone = () =>
-  window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  window.matchMedia("(display-mode: fullscreen), (display-mode: standalone)").matches
+  || navigator.standalone === true;
 const isIos = () => /iphone|ipad|ipod/i.test(navigator.userAgent)
   || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
