@@ -6,6 +6,7 @@ window.DEFAULT_APPS = Object.freeze([
   { name: "코끼리와 숫자 친구들 3단계", url: "https://alicemom80.github.io/math3/", icon: "math3.png", desc: "더 큰 숫자에 도전해요", category: "수학", age: "5~6세", added: "2026-11-01" },
   { name: "코끼리와 숫자 친구들 4단계", url: "https://alicemom80.github.io/math4/", icon: "math4.png", desc: "숫자 놀이 마지막 단계", category: "수학", age: "5~7세", added: "2026-11-01" },
   { name: "코끼리의 숫자놀이터", url: "https://alicemom80.github.io/coco-numbers/", icon: "coco-numbers.png", desc: "코끼리와 신나는 숫자 놀이", category: "수학", age: "3~6세", added: "2026-11-01" },
+  { name: "도형 색깔 마을", url: "https://alicemom80.github.io/shape-color-town/", icon: "shape-color-town.png", desc: "도형과 색깔을 놀면서 익혀요", category: "수학", age: "3~7세", added: "2026-12-10" },
   { name: "코끼리와 한글 친구들 (자음편)", url: "https://alicemom80.github.io/hangul1/", icon: "hangul1.png", desc: "ㄱ부터 자음을 만나요", category: "한글", age: "4~6세", added: "2026-11-01" },
   { name: "코끼리와 한글 친구들 (자음편 2권)", url: "https://alicemom80.github.io/hangul2/", icon: "hangul2.png", desc: "자음 친구들 두 번째 이야기", category: "한글", age: "4~6세", added: "2026-11-01" },
   { name: "코끼리와 한글 친구들 (자음편 3권)", url: "https://alicemom80.github.io/hangul3/", icon: "hangul3.png", desc: "자음 친구들 세 번째 이야기", category: "한글", age: "4~6세", added: "2026-11-01" },
