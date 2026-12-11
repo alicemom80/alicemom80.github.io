@@ -17,4 +17,5 @@ window.DEFAULT_APPS = Object.freeze([
   { name: "씽씽 바깥세상 영어 놀이", url: "https://alicemom80.github.io/sing/", icon: "sing.png", desc: "밖에서 만나는 것들을 영어로", category: "영어", age: "3~6세", added: "2026-11-01" },
   { name: "나와 우리집 영어 놀이", url: "https://alicemom80.github.io/home/", icon: "home.png", desc: "우리 집 물건을 영어로", category: "영어", age: "3~6세", added: "2026-11-01" },
   { name: "동물 영어 놀이", url: "https://alicemom80.github.io/animal/", icon: "animal.png", desc: "동물 이름을 영어로 배워요", category: "영어", age: "3~6세", added: "2026-11-01" },
+  { name: "나도 쿠니처럼 할래!", url: "https://alicemom80.github.io/kuni-like-me/", icon: "kuni-like-me.png", desc: "해님·달님 동화로 하루 습관을 배워요", category: "생활", age: "3~6세", added: "2026-12-11" },
 ]);
