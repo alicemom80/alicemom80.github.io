@@ -45,8 +45,11 @@ function visibleApps() {
   const picked = tab === ALL ? apps
     : tab === FAVS ? apps.filter((app) => favorites.has(app.url))
       : apps.filter((app) => app.category === tab);
+  // 분야 탭에서는 시트의 '순서'(1단계, 2단계…) 대로. 순서가 없으면 시트 순서 그대로
+  const ordered = tab === ALL || tab === FAVS ? picked
+    : [...picked].sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity));
   // 즐겨찾기한 앱을 맨 위로 (원래 순서는 유지)
-  return [...picked.filter((a) => favorites.has(a.url)), ...picked.filter((a) => !favorites.has(a.url))];
+  return [...ordered.filter((a) => favorites.has(a.url)), ...ordered.filter((a) => !favorites.has(a.url))];
 }
 
 function tabNames() {
@@ -72,6 +75,26 @@ function openApp(event, url) {
   if (!isInApp()) return;
   event.preventDefault();
   openOutside(url, toast);
+}
+
+// 동화가 있는 카드: 📖 동화 보기(큰 버튼) + 🎮 바로 놀이(작은 버튼)
+function createActions(app) {
+  const make = (className, text, url, label) => {
+    const a = document.createElement("a");
+    a.className = className;
+    a.href = url;
+    a.textContent = text;
+    a.setAttribute("aria-label", `${app.name} ${label}`);
+    a.addEventListener("click", (event) => openApp(event, url));
+    return a;
+  };
+  const row = document.createElement("div");
+  row.className = "card__actions";
+  row.append(
+    make("card__btn card__btn--story", "📖 동화 보기", app.story, "동화 보기"),
+    make("card__btn card__btn--play", "🎮 바로 놀이", app.url, "바로 놀이"),
+  );
+  return row;
 }
 
 function createCard(app, index) {
@@ -112,6 +135,7 @@ function createCard(app, index) {
   star.addEventListener("click", () => setState({ favorites: toggleFavorite(state.favorites, app.url) }));
 
   item.append(link, star);
+  if (app.story) item.append(createActions(app));
   return item;
 }
 

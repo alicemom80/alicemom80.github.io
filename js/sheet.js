@@ -11,6 +11,8 @@ const HEADER_MAP = Object.freeze({
   "나이": "age",
   "추가일": "added",
   "보이기": "visible",
+  "동화링크": "story",
+  "순서": "order",
 });
 const HIDDEN_VALUES = new Set(["x", "n", "no", "false", "0", "아니오", "숨김"]);
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
@@ -53,6 +55,8 @@ export function normalizeApp(raw) {
   if (!name || !isSafeUrl(url)) return null;
   if (HIDDEN_VALUES.has(String(raw.visible ?? "").trim().toLowerCase())) return null;
   const added = String(raw.added ?? "").trim();
+  const story = String(raw.story ?? "").trim();
+  const order = Number.parseInt(String(raw.order ?? "").trim(), 10);
   return Object.freeze({
     name,
     url,
@@ -61,6 +65,8 @@ export function normalizeApp(raw) {
     category: String(raw.category ?? "").trim() || "기타",
     age: String(raw.age ?? "").trim(),
     added: DATE_PATTERN.test(added) ? added : "",
+    story: isSafeUrl(story) ? story : "",
+    order: Number.isFinite(order) ? order : null,
   });
 }
 
