@@ -14,4 +14,8 @@ window.DEFAULT_APPS = Object.freeze([
   { name: "나와 우리집 영어 놀이", url: "https://alicemom80.github.io/home/", icon: "home.png", desc: "우리 집 물건을 영어로", category: "영어", age: "3~6세", added: "2026-11-01" },
   { name: "동물 영어 놀이", url: "https://alicemom80.github.io/animal/", icon: "animal.png", desc: "동물 이름을 영어로 배워요", category: "영어", age: "3~6세", added: "2026-11-01" },
   { name: "나도 쿠니처럼 할래!", url: "https://alicemom80.github.io/kuni-like-me/", icon: "kuni-like-me.png", desc: "해님·달님 동화로 하루 습관을 배워요", category: "생활", age: "3~6세", added: "2026-12-11" },
+  { name: "코끼리의 자음 동화", url: "https://alicemom80.github.io/hangul-consonant-story/", icon: "story-consonant.png", desc: "자음 동화를 읽고 단어 카드로 놀아요", category: "한글", age: "4~6세", added: "2026-12-19" },
+  { name: "코끼리의 모음 동화", url: "https://alicemom80.github.io/hangul-vowel-story/", icon: "story-vowel.png", desc: "모음 동화를 읽고 단어 카드로 놀아요", category: "한글", age: "4~7세", added: "2026-12-19" },
+  { name: "코끼리의 숫자 동화", url: "https://alicemom80.github.io/number-story/", icon: "story-number.png", desc: "숫자 동화를 읽고 단어 카드로 놀아요", category: "수학", age: "3~6세", added: "2026-12-19" },
+  { name: "Elephant's English Stories", url: "https://alicemom80.github.io/english-story/", icon: "story-english.png", desc: "영어 동화를 읽고 단어 카드로 놀아요", category: "영어", age: "3~6세", added: "2026-12-19" },
 ]);
